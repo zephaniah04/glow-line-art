@@ -79,9 +79,17 @@ tools/           analysis scripts used by reverse-engineer-motion / reel-mimic
 
 ## Episode workflow (short)
 
-script → beat sheet (scene per sentence/beat, with a visual idea) → owner approves →
-VO timing → build scenes from components → captions → SFX/music → check → render →
-QA frames → export to `renders/NNN-slug.mp4` + caption/hashtags text file.
+script → owner approves script → beat sheet (scene per sentence/beat, with a visual idea) →
+**keyframe sheet → owner approves (GATE: no motion is rendered before this)** → VO timing →
+build motion → captions → SFX/music → check → render → QA frames → export to
+`renders/NNN-slug.mp4` + caption/hashtags text file.
+
+**Keyframe sheet (every video, before any motion):** 30 fps. One still for **every change of
+motion**: whenever something enters, moves, changes or leaves (could be every 1, 2 or 3 s, or
+less). Each still is rendered from the real scene (not drawn separately), labelled with its
+time (seconds + frame number), the VO phrase, what is new and how it arrives, with the IG safe
+zone drawn. Hard cuts are marked. The owner checks design and placement on the sheet; nothing
+moves until it is approved. Notes on the sheet → fix only what was named → new sheet.
 
 ## Owner preferences
 
@@ -98,6 +106,9 @@ QA frames → export to `renders/NNN-slug.mp4` + caption/hashtags text file.
 - 2026-12-07: **Skills come from the collaborator's repo `ShirokoKun/Motion-Reel-`.** Take only
   its skills, never its brand kit or assets, and never change, commit or push anything in that
   repo. Copies live in `.claude/skills/` here.
+- 2026-12-07: **Keyframe sheet first, always.** 30 fps; a keyframe still at every change of
+  motion; owner approves the sheet before anything else is built or rendered (same method as
+  the collaborator's repo: keyframes are stills of the real scene, planned per VO phrase).
 - 2026-12-07: The HyperFrames skill family comes from the owner's own fork
   `zephaniah04/hyperframes` (newer than the collaborator's copy) and is kept on one version.
   The owner's Remotion, FFmpeg, Whisper, MotionClone, taste-skill and ECC forks were reviewed and

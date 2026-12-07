@@ -26,6 +26,13 @@ Claude maps each beat to its start/end time. The video length = VO length + abou
 `episodes/NNN/`: one sub-composition per scene, built from `components/`, using `brand/tokens.css`.
 Caption track built from the word timestamps (`embedded-captions` skill).
 
+### 5b. Keyframe sheet (Claude → owner approves) — GATE
+Before any motion is rendered: build the scenes, then render a still at **every change of motion**
+(each entrance, move, change or exit; typically every 1–3 s) at 30 fps. Lay them out as one sheet:
+time (s + frame), VO phrase, what's new, how it arrives, IG safe zone drawn, hard cuts marked.
+Save as `episodes/NNN/kf/KEYFRAME_SHEET_vN.png`. **Wait for approval.** Notes → change only what
+was named → new sheet. Only then animate and render.
+
 ### 6. Audio
 VO + SFX on beat hits + optional music bed (or leave music for the IG app). Loudness per ASSETS.md.
 
