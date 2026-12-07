@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Line-Art: colour + glow preview</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Preview page only. Shows the colour system from docs/COLOR_SYSTEM.md using brand tokens. */
+  body { margin: 0; background: var(--bg-deep); color: var(--ink-soft); font-family: var(--font-sans); }
+  .page { display: flex; gap: 48px; padding: 48px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .col h2 { font: 500 14px/1 var(--font-sans); letter-spacing: var(--track-sublabel); text-transform: uppercase; color: var(--ink-dim); margin: 0; }
+  .viewport { width: 378px; height: 672px; overflow: hidden; border-radius: 18px; outline: 1px solid var(--ink-faint); }
+  .frame { width: 1080px; height: 1920px; position: relative; transform: scale(0.35); transform-origin: 0 0; overflow: hidden; }
+  .frame > * { position: absolute; }
+  .hl { left: 0; right: 0; top: var(--headline-y); text-align: center; }
+  .hl .sublabel { display: block; margin-top: 18px; }
+  .stage { left: 0; top: 0; width: 1080px; height: 1920px; }
+  .pillrow { left: 0; right: 0; top: var(--pill-y); text-align: center; }
+  .caprow { left: 0; right: 0; top: var(--caption-y); }
+  .label { font: 500 20px/1 var(--font-sans); letter-spacing: var(--track-sublabel); text-transform: uppercase; fill: var(--ink-dim); }
+  .legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; max-width: 420px; align-self: center; }
+  .sw { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .chip { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+  .ladder { display: flex; gap: 28px; padding: 28px; background: var(--bg); border-radius: 14px; }
+  .ladder div { width: 64px; height: 64px; border-radius: 50%; }
+  .ladder span { display: block; text-align: center; font-size: 12px; margin-top: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Frame 1: a normal monochrome beat -->
+  <div class="col">
+    <h2>Mono beat (default)</h2>
+    <div class="viewport"><div class="frame stage-bg">
+      <svg class="stage" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/>
+          </linearGradient>
+          <filter id="dof"><feGaussianBlur stdDeviation="2.5"/></filter>
+        </defs>
+        <!-- pendant lamp + cone (one light) -->
+        <line x1="640" y1="0" x2="640" y2="600" stroke="var(--ink-faint)" stroke-width="3"/>
+        <path d="M600 640 L680 640 L662 604 L618 604 Z" fill="var(--ink)" style="filter:var(--glow-filter-strong)"/>
+        <path d="M604 640 L676 640 L860 1185 L420 1185 Z" fill="url(#cone)"/>
+        <g fill="var(--ink)" opacity=".5"><circle cx="600" cy="800" r="3"/><circle cx="690" cy="900" r="2"/><circle cx="560" cy="1010" r="2.5"/><circle cx="720" cy="1080" r="2"/></g>
+        <!-- floor -->
+        <line x1="0" y1="1185" x2="1080" y2="1185" stroke="var(--ink-faint)" stroke-width="3" stroke-dasharray="14 12"/>
+        <!-- passive figure: grey, soft grey glow, slightly out of focus -->
+        <g filter="url(#dof)"><g class="glow-grey" fill="var(--ink-dim)">
+          <circle cx="290" cy="975" r="42"/><path d="M240 1185 V1080 a50 50 0 0 1 100 0 V1185 Z"/>
+        </g></g>
+        <text class="label" x="290" y="1230" text-anchor="middle">Them</text>
+        <!-- active figure: white, strong glow, shadow + reflection -->
+        <ellipse cx="640" cy="1187" rx="80" ry="12" fill="var(--bg-deep)"/>
+        <g class="glow-strong" fill="var(--ink)">
+          <circle cx="640" cy="955" r="46"/><path d="M584 1185 V1068 a56 56 0 0 1 112 0 V1185 Z"/>
+        </g>
+        <g fill="var(--ink)" opacity=".07"><path d="M590 1190 V1212 a50 40 0 0 0 100 0 V1190 Z"/></g>
+        <text class="label" x="640" y="1230" text-anchor="middle" style="fill:var(--ink-soft)">You</text>
+        <!-- price tag (line art, white glow) -->
+        <g class="line-art" transform="translate(760 880) rotate(8)">
+          <path d="M0 30 L30 0 H150 V90 H30 Z"/><circle cx="34" cy="45" r="7"/>
+        </g>
+        <text x="862" y="953" text-anchor="middle" transform="rotate(8 862 940)" style="font:700 36px var(--font-sans);fill:var(--ink)">$100</text>
+      </svg>
+      <div class="hl"><span class="headline">2:00</span><span class="sublabel">Two minutes</span></div>
+      <div class="pillrow"><span class="pill">Feels fair</span></div>
+      <div class="caprow caption">it feels <em>fair</em> <span class="word upcoming">today</span></div>
+    </div></div>
+  </div>
+
+  <!-- Frame 2: a red beat (the script talks about debt) -->
+  <div class="col">
+    <h2>Red beat (script calls for it)</h2>
+    <div class="viewport"><div class="frame stage-bg">
+      <svg class="stage" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="cone2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/>
+          </linearGradient>
+          <filter id="dof2"><feGaussianBlur stdDeviation="2.5"/></filter>
+        </defs>
+        <line x1="540" y1="0" x2="540" y2="600" stroke="var(--ink-faint)" stroke-width="3"/>
+        <path d="M500 640 L580 640 L562 604 L518 604 Z" fill="var(--ink)" style="filter:var(--glow-filter-strong)"/>
+        <path d="M504 640 L576 640 L760 1185 L320 1185 Z" fill="url(#cone2)"/>
+        <line x1="0" y1="1185" x2="1080" y2="1185" stroke="var(--ink-faint)" stroke-width="3" stroke-dasharray="14 12"/>
+        <!-- crowd: faint, no glow -->
+        <g fill="var(--ink-faint)">
+          <circle cx="120" cy="1105" r="18"/><path d="M98 1185 V1145 a22 22 0 0 1 44 0 V1185 Z"/>
+          <circle cx="960" cy="1105" r="18"/><path d="M938 1185 V1145 a22 22 0 0 1 44 0 V1185 Z"/>
+        </g>
+        <!-- the figure stays white; the red thing is the number -->
+        <ellipse cx="540" cy="1187" rx="80" ry="12" fill="var(--bg-deep)"/>
+        <g class="glow-strong" fill="var(--ink)">
+          <circle cx="540" cy="955" r="46"/><path d="M484 1185 V1068 a56 56 0 0 1 112 0 V1185 Z"/>
+        </g>
+        <g fill="var(--ink)" opacity=".07"><path d="M490 1190 V1212 a50 40 0 0 0 100 0 V1190 Z"/></g>
+        <text class="label" x="540" y="1230" text-anchor="middle" style="fill:var(--ink-soft)">You</text>
+        <!-- grey, softly glowing prop: a stack of bills -->
+        <g class="line-art dim" transform="translate(690 1105)"><rect width="150" height="26" rx="6"/><rect y="-34" width="150" height="26" rx="6"/></g>
+      </svg>
+      <div class="hl"><span class="headline is-red">$12,400</span><span class="sublabel">Debt</span></div>
+      <div class="pillrow"><span class="pill">It compounds</span></div>
+      <div class="caprow caption">the <em class="is-red">debt</em> keeps <span class="word upcoming">growing</span></div>
+    </div></div>
+  </div>
+
+  <!-- Legend -->
+  <div class="col">
+    <h2>Glow ladder</h2>
+    <div class="ladder">
+      <div><div style="background:var(--ink);filter:var(--glow-filter-strong)"></div><span>White<br>strong</span></div>
+      <div><div style="background:var(--ink-dim);filter:var(--glow-filter-grey)"></div><span>Grey<br>a little</span></div>
+      <div><div style="background:var(--ink-faint)"></div><span>Faint<br>none</span></div>
+      <div><div style="background:var(--red);filter:var(--glow-filter-red)"></div><span>Red<br>on cue</span></div>
+    </div>
+    <h2 style="margin-top:20px">Palette</h2>
+    <div class="legend">
+      <div class="sw"><div class="chip" style="background:var(--bg);outline:1px solid var(--ink-faint)"></div>--bg #0A0A0B</div>
+      <div class="sw"><div class="chip" style="background:var(--ink)"></div>--ink #F4F4F1</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-soft)"></div>--ink-soft #BDBDB8</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-dim)"></div>--ink-dim #6B6B68</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-faint)"></div>--ink-faint #2A2A2C</div>
+      <div class="sw"><div class="chip" style="background:var(--red)"></div>--red #FF4D3D</div>
+      <div class="sw"><div class="chip" style="background:var(--green);opacity:.5"></div>--green (rare)</div>
+      <div class="sw"><div class="chip" style="background:var(--gold);opacity:.5"></div>--gold (rare)</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

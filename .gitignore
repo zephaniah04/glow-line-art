@@ -1,0 +1,13 @@
+# Large / private media
+reference/*.mp4
+renders/
+projects/*/analysis/_media/
+projects/*/inputs/
+
+# Tooling
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store

@@ -1,0 +1,98 @@
+/* Brand tokens — Monochrome Glow Line-Art Explainer
+   Colour rules: docs/COLOR_SYSTEM.md (black / white / grey base, white glows,
+   grey glows a little, red only when the script calls for it). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  /* Canvas */
+  --w: 1080px;
+  --h: 1920px;
+  --fps: 30;
+
+  /* Colour */
+  --bg: #0A0A0B;
+  --bg-deep: #050506;
+  --ink: #F4F4F1;
+  --ink-soft: #BDBDB8;
+  --ink-dim: #6B6B68;
+  --ink-faint: #2A2A2C;
+  --glow: rgba(255, 255, 255, 0.55);
+  --light-cone: rgba(255, 255, 255, 0.10);
+  --grey-glow: rgba(189, 189, 184, 0.28);   /* grey glows a little */
+  --accent: var(--ink); /* caption emphasis stays white; colour comes from --red only when the script calls for it */
+
+  /* Script-driven accent: red (see docs/COLOR_SYSTEM.md). Max one red element per scene. */
+  --red: #FF4D3D;
+  --red-dim: #8A2A22;
+  --red-glow: rgba(255, 77, 61, 0.60);
+  --red-cone: rgba(255, 77, 61, 0.12);
+
+  /* Rare exceptions, only when the script earns them (one element, glows, on its word) */
+  --green: #5BE37D;
+  --gold: #FFB547;
+  --blue: #5AA9FF;
+
+  /* Type */
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --size-headline: 168px;
+  --weight-headline: 700;  /* reference numerals are bold, light grey (see REFERENCE_NOTES) */
+  --size-sublabel: 28px;
+  --size-pill: 38px;
+  --size-caption: 56px;
+  --track-sublabel: 0.25em;
+  --track-pill: 0.12em;
+
+  /* Lines & glow */
+  --stroke: 5px;
+  --glow-filter: drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 32px rgba(255, 255, 255, 0.18));
+  --glow-filter-strong: drop-shadow(0 0 18px var(--glow)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.28));
+  --glow-filter-grey: drop-shadow(0 0 8px var(--grey-glow)) drop-shadow(0 0 20px rgba(189, 189, 184, 0.10));
+  --glow-filter-red: drop-shadow(0 0 12px var(--red-glow)) drop-shadow(0 0 36px rgba(255, 77, 61, 0.25));
+
+  /* Layout zones (y from top) */
+  --safe-top: 220px;
+  --headline-y: 220px;
+  --stage-top: 560px;
+  --stage-bottom: 1250px;
+  --pill-y: 1260px;
+  --caption-y: 1380px;
+  --safe-bottom: 1500px;
+  --margin-left: 90px;
+  --margin-right: 160px;
+
+  /* Motion */
+  --ease-in: cubic-bezier(0.22, 1, 0.36, 1);      /* ≈ power3.out */
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);    /* ≈ power2.inOut */
+  --dur-enter: 450ms;
+  --dur-transition: 550ms;
+  --dur-word: 120ms;
+}
+
+.stage-bg {
+  background: radial-gradient(ellipse at 50% 45%, var(--bg) 55%, var(--bg-deep) 100%);
+}
+.headline { font: var(--weight-headline) var(--size-headline)/1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--ink-soft); filter: var(--glow-filter-grey); }
+.sublabel { font: 500 var(--size-sublabel)/1 var(--font-sans); letter-spacing: var(--track-sublabel); text-transform: uppercase; color: var(--ink-soft); }
+.pill { display: inline-block; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 18px 44px; font: 700 var(--size-pill)/1 var(--font-sans); letter-spacing: var(--track-pill); text-transform: uppercase; filter: var(--glow-filter); }
+.caption { font: 600 var(--size-caption)/1.15 var(--font-sans); color: var(--ink); text-align: center; }
+.caption em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.1em; color: var(--accent); }
+.line-art { stroke: var(--ink); stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; fill: none; filter: var(--glow-filter); }
+.figure { fill: var(--ink); filter: var(--glow-filter); }
+.figure.passive { fill: var(--ink-dim); filter: var(--glow-filter-grey); }
+
+/* Glow levels: white = strong, grey = a little, faint = none */
+.glow { filter: var(--glow-filter); }
+.glow-strong { filter: var(--glow-filter-strong); }
+.glow-grey { filter: var(--glow-filter-grey); }
+.line-art.dim { stroke: var(--ink-dim); filter: var(--glow-filter-grey); }
+.line-art.faint { stroke: var(--ink-faint); filter: none; }
+
+/* Caption words: upcoming words wait as dim grey ghosts, the spoken word turns white */
+.caption .word.upcoming { color: var(--ink-dim); filter: blur(3px); }
+
+/* Red: only when the script calls for it (docs/COLOR_SYSTEM.md) */
+.is-red { color: var(--red); stroke: var(--red); filter: var(--glow-filter-red); }
+.figure.is-red, .fill-red { fill: var(--red); filter: var(--glow-filter-red); }
+.caption em.is-red { color: var(--red); }
+.pill.is-red { background: var(--red); color: var(--bg); filter: var(--glow-filter-red); }
