@@ -24,12 +24,15 @@ the house style**, and to keep a growing, reusable component library.
 ## Tooling
 
 - **Default framework: HyperFrames** (HTML/SVG/CSS + GSAP → MP4). Load the `hyperframes`
-  skill first for any video work, then `motion-doctrine` before animating. Skills in
-  `.claude/skills/`: `hyperframes`, `hyperframes-core`, `hyperframes-animation`,
+  skill first for any video work, then `motion-doctrine` before animating. For a narrated reel
+  from a script use `faceless-explainer`; captions `embedded-captions`; VO timing, SFX and music
+  `media-use`. Others in `.claude/skills/`: `hyperframes-core`, `hyperframes-animation`,
   `hyperframes-creative`, `hyperframes-keyframes`, `hyperframes-registry`, `hyperframes-cli`,
-  `hyperframes-audio`, `motion-doctrine`, `motion-graphics`, `general-video`, `captions-overlay`,
-  `cut-the-curve`, `seam-craft`, `reverse-engineer-motion` (study a reference), `reel-mimic`
-  (new video in a reference's style), `video-clone`, `oversized-cursor`. See `docs/SKILLS.md`.
+  `hyperframes-audio`, `hyperframes-studio`, `motion-graphics`, `general-video`,
+  `captions-overlay`, `cut-the-curve`, `seam-craft`, `reverse-engineer-motion` (study a
+  reference), `reel-mimic` (new video in a reference's style), `video-clone`, `oversized-cursor`.
+  See `docs/SKILLS.md`, including the house rules that override skill defaults: our design
+  system instead of skill presets, `episodes/NNN-slug/` instead of `videos/<project>/`.
 - Analysis tools for reference teardowns: `tools/` (`bash setup.sh` once).
 - Word-level timing: ElevenLabs timestamps if provided, otherwise `hyperframes transcribe`
   (Whisper) on the VO file.
@@ -95,3 +98,7 @@ QA frames → export to `renders/NNN-slug.mp4` + caption/hashtags text file.
 - 2026-12-07: **Skills come from the collaborator's repo `ShirokoKun/Motion-Reel-`.** Take only
   its skills, never its brand kit or assets, and never change, commit or push anything in that
   repo. Copies live in `.claude/skills/` here.
+- 2026-12-07: The HyperFrames skill family comes from the owner's own fork
+  `zephaniah04/hyperframes` (newer than the collaborator's copy) and is kept on one version.
+  The owner's Remotion, FFmpeg, Whisper, MotionClone, taste-skill and ECC forks were reviewed and
+  left out (reasons in `docs/SKILLS.md`).

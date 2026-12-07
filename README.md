@@ -63,7 +63,7 @@ glow-line-art/
 │   └── example-001.md       ← an original example script in the template format
 ├── reference/
 │   └── frames/              ← frames captured from the reference reel (private study only)
-├── .claude/skills/          ← HyperFrames + motion skills (copied from ShirokoKun/Motion-Reel-)
+├── .claude/skills/          ← 22 HyperFrames + motion skills (your HyperFrames fork + ShirokoKun/Motion-Reel-)
 ├── tools/                   ← reference-analysis scripts used by the teardown skills
 ├── setup.sh, requirements.txt ← one-time Python setup for tools/
 ```

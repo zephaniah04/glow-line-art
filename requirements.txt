@@ -6,3 +6,4 @@ scipy>=1.11
 librosa>=0.10
 scenedetect[opencv-headless]>=0.6.4
 yt-dlp
+faster-whisper>=1.0   # tools/transcribe.py (word timing for captions)

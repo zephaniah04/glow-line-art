@@ -11,3 +11,6 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+
+# Pixabay SFX for media-use: download locally, never commit (license forbids redistribution)
+.claude/skills/media-use/audio/assets/sfx/*.mp3
