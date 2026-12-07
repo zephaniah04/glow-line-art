@@ -45,7 +45,7 @@ one red element per scene. Other colours only as rare exceptions. Full rules:
 ```
 glow-line-art/
 ├── README.md                ← you are here
-├── CLAUDE.md                ← memory / standing instructions for the Claude session in the repo
+├── CLAUDE.md                ← memory/standing instructions for the Claude session in the repo
 ├── docs/
 │   ├── COLOR_SYSTEM.md      ← black / white / grey, glow levels, script-driven red
 │   ├── BRAND_KIT.md         ← colours, fonts, logo, voice, tone
@@ -63,7 +63,7 @@ glow-line-art/
 │   └── example-001.md       ← an original example script in the template format
 ├── reference/
 │   └── frames/              ← frames captured from the reference reel (private study only)
-├── .claude/skills/          ← 22 HyperFrames + motion skills (your HyperFrames fork + ShirokoKun/Motion-Reel-)
+├── .claude/skills/          ← 22 HyperFrames + motion skills 
 ├── tools/                   ← reference-analysis scripts used by the teardown skills
 ├── setup.sh, requirements.txt ← one-time Python setup for tools/
 ```
